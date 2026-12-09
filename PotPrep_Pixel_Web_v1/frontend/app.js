@@ -35,7 +35,7 @@ function applyAdvancedFields(){
  const fresh=$('sourceSelect');fresh.querySelector('option[value="fresh"]').disabled=!state.config?.fresh_inference_enabled;
  if(!state.config?.fresh_inference_enabled && state.source==='fresh'){state.source='archive';fresh.value='archive';}
  $('seedSelect').disabled=state.source==='archive';
- $('demoAvailability').textContent=baseline?'Fixed cutoff is a conventional baseline, not a neural-network policy.':state.config?.fresh_inference_enabled?'Recorded replay and fresh frozen-model inference are available.':'Recorded playback is enabled. Fresh inference requires optional ML dependencies and REPLAY_ONLY=0.';
+ $('demoAvailability').textContent=baseline?'Fixed cutoff is a conventional baseline, not a neural-network policy.':state.config?.fresh_inference_enabled?'Fresh inference is active. Choose 🎲 New random day for a different arrival schedule; checkpoints stay frozen.':'Recorded playback is enabled. Fresh inference requires the NumPy/Gymnasium runtime and REPLAY_ONLY=0.';
 }
 async function loadDay(){
  const token=++state.requestToken;state.playing=false;updatePlayButton();
@@ -177,7 +177,17 @@ async function initialise(){
  $('speedSelect').addEventListener('change',e=>{state.speed=Number(e.target.value);});
  $('operationSelect').addEventListener('change',e=>{state.mode=e.target.value;loadDay();});
  $('sourceSelect').addEventListener('change',e=>{state.source=e.target.value;applyAdvancedFields();loadDay();});
- $('seedSelect').addEventListener('change',e=>{state.seed=Number(e.target.value);if(state.source==='fresh')loadDay();});
+ $('seedSelect').addEventListener('change',e=>{
+  if (e.target.value === 'random') {
+    const generated = 20000 + Math.floor(Math.random() * 900000000);
+    const option = new Option(`New simulated day · ${generated}`, String(generated), true, true);
+    e.target.insertBefore(option, e.target.firstChild);
+    state.seed = generated;
+  } else {
+    state.seed = Number(e.target.value);
+  }
+  if (state.source === 'fresh') loadDay();
+ });
  $('playBtn').addEventListener('click',()=>state.playing?pause():play());
  $('resetBtn').addEventListener('click',()=>{pause();state.minute=-30;state.lastUiMinute=null;updateScene();});
  $('profileClose').addEventListener('click',closeProfile);
@@ -186,6 +196,7 @@ async function initialise(){
  for(const b of document.querySelectorAll('.filter-pill'))b.addEventListener('click',()=>{state.filter=b.dataset.filter;document.querySelectorAll('.filter-pill').forEach(x=>x.classList.toggle('active',x===b));renderPerformance();});
  $('trainingModel').addEventListener('change',renderTraining);
  for(let s=3000;s<=3019;s++){const opt=document.createElement('option');opt.value=s;opt.textContent=`Day seed ${s}`;if(s===3000){$('seedSelect').innerHTML='';} $('seedSelect').append(opt);}
+ $('seedSelect').add(new Option('🎲 New random simulated day', 'random'));
  $('seedSelect').value='3000';applyAdvancedFields();await loadDay();renderPerformance();await renderTraining();
  toast('Welcome to PotPrep! 🍲 Select a customer in the restaurant to meet them.');
 }

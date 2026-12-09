@@ -32,10 +32,11 @@ def test_scorecard_and_training():
         data=client.get('/api/training',params={'algorithm':algorithm}).json()
         assert len(data['episodes'])>=900
 
-def test_no_invalid_paths_or_experimental_seeds():
+def test_no_invalid_paths_or_experimental_seeds(monkeypatch):
+    monkeypatch.setenv("REPLAY_ONLY", "1")
     assert client.get('/api/replay',params={'controller':'../../etc/passwd','scenario':'weekday'}).status_code==400
     assert client.get('/api/replay',params={'controller':'DQN_pure','scenario':'../'}).status_code==400
-    assert client.post('/api/simulate',json={'algorithm':'PPO','scenario':'weekday','seed':9000,'mode':'late_stop'}).status_code==422
+    assert client.post('/api/simulate',json={'algorithm':'PPO','scenario':'weekday','seed':9000,'mode':'late_stop'}).status_code==400
     assert client.post('/api/simulate',json={'algorithm':'PPO','scenario':'weekday','seed':3001,'mode':'late_stop'}).status_code==503
     assert client.get('/api/action-insight').status_code==503
 

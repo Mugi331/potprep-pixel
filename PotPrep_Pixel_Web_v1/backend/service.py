@@ -1,6 +1,7 @@
 """Fast read-only archive APIs, with optional lazy Stable-Baselines3 inference."""
 import json
 import os
+import importlib.util
 from functools import lru_cache
 from pathlib import Path
 
@@ -36,13 +37,28 @@ def training(algorithm):
 
 
 def inference_enabled():
-    return os.getenv('REPLAY_ONLY','1').strip().lower() in ('0','false','no')
+    if os.getenv('REPLAY_ONLY', '1').strip().lower() not in ('0', 'false', 'no'):
+        return False
+    if importlib.util.find_spec('numpy') is None or importlib.util.find_spec('gymnasium') is None:
+        return False
+    backend = os.getenv('INFERENCE_BACKEND', 'lite').strip().lower()
+    if backend == 'lite':
+        return all((ROOT / 'models' / f'{a.lower()}_policy_lite.npz').is_file() for a in ALGOS)
+    if backend == 'sb3':
+        return importlib.util.find_spec('stable_baselines3') is not None
+    return False
+
+
+def valid_demo_seed(seed):
+    # Development samples remain reproducible; 9000–9019 are held-out test seeds.
+    # 20000+ allows genuinely new demo days without touching held-out evaluation.
+    return 3000 <= seed <= 3019 or 20000 <= seed <= 999999999
 
 
 def fresh_simulation(algorithm,scenario,seed,mode):
-    if not inference_enabled():raise RuntimeError('Fresh inference is disabled in replay-only mode. Enable it in Advanced Settings on a machine with model dependencies.')
     if algorithm not in (*ALGOS,'Cutoff') or scenario not in SCENARIOS or mode not in MODES:
         raise ValueError('Invalid simulation choice')
-    if seed < 3000 or seed > 3019:raise ValueError('Only development seeds 3000–3019 are supported in the demo')
+    if not valid_demo_seed(seed):raise ValueError('Choose development seeds 3000–3019 or fresh demonstration seeds 20000–999999999; held-out test seeds are excluded')
+    if not inference_enabled():raise RuntimeError('Fresh inference is disabled or the selected inference dependencies are unavailable. Verify REPLAY_ONLY, INFERENCE_BACKEND and installed requirements.')
     from .inference import simulate_day
     return simulate_day(algorithm,scenario,seed,mode)
