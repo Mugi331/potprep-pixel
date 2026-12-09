@@ -31,12 +31,12 @@ class HotpotConfig:
     dining_min_minutes: int = 40
     dining_max_minutes: int = 60
     # v1.5: commitment cost at START; credit + base service benefit at SERVE.
-    # These coefficients produce +6 served / -4 started, NOT a second closing charge.
+    # Four active terms. Closing-unfulfilled remains a diagnostic count only:
+    # last admission 21:00 + max patience 35m prevents a waiting guest at 22:00.
     reward_per_served: float = 6.0  # +2 service benefit +4 used-set reimbursement
     cost_per_started_set: float = 4.0
     cost_per_customer_wait_minute: float = 0.05
     cost_per_ingredient_abandonment: float = 12.0
-    cost_per_unfulfilled_at_close: float = 12.0
 
     @property
     def total_minutes(self) -> int:
@@ -298,7 +298,7 @@ class HotpotEnv(gym.Env):
             "waste_rate": self.wasted_sets / max(1, self.cfg.opening_ready_sets + self.started_sets),
             "action_capped_count": self.clipped_actions,
             "cumulative_reward": round(self.total_reward, 6),
-            "reward_revision": "v1.5-immediate-preparation-commitment-candidate",
+            "reward_revision": "v1.5-four-term-equivalent-cleanup",
         }
 
     def step(self, action):
@@ -346,17 +346,16 @@ class HotpotEnv(gym.Env):
         d_served = self.served - old[0]
         d_abandoned = self.ingredient_abandoned - old[1]
         d_wait = self.waiting_customer_minutes - old[2]
-        d_closing = self.unfulfilled_at_close - old[3]
+        d_closing = self.unfulfilled_at_close - old[3]  # customer-accounting diagnostic only
         # v1.5: reward is charged for ACTUAL new preparation, not the request.
         # Served credit +6 is the combined +2 customer benefit and +4 reimbursement.
-        # Waste is tracked as a physical KPI, but NOT charged again at closing.
+        # Waste and closing unfulfilled remain operational KPIs, not extra reward charges.
         r_prep = -self.cfg.cost_per_started_set * executed
         r_served = self.cfg.reward_per_served * d_served
         r_wait = -self.cfg.cost_per_customer_wait_minute * d_wait
         r_abandon = -self.cfg.cost_per_ingredient_abandonment * d_abandoned
-        r_close = -self.cfg.cost_per_unfulfilled_at_close * d_closing
         r_waste = 0.0  # legacy info key, retained to prevent downstream KeyError
-        reward = r_prep + r_served + r_wait + r_abandon + r_close
+        reward = r_prep + r_served + r_wait + r_abandon
         # Reporting-only breakdown of r_served; do NOT add either again.
         r_service_benefit = 2.0 * d_served
         r_used_set_credit = r_served - r_service_benefit
@@ -379,7 +378,7 @@ class HotpotEnv(gym.Env):
                 "interval_started_sets": executed,
                 "reward_preparation": r_prep,
                 "reward_served": r_served, "reward_wait": r_wait,
-                "reward_abandon": r_abandon, "reward_close": r_close,
+                "reward_abandon": r_abandon,
                 "reward_waste": r_waste,
                 "reward_service_benefit": r_service_benefit,
                 "reward_used_set_credit": r_used_set_credit,
