@@ -71,7 +71,7 @@ def simulate_day(algorithm,scenario,seed,mode):
             'reward_served':float(info['reward_served']),
             'reward_wait':float(info['reward_wait']),
             'reward_abandon':float(info['reward_abandon']),
-            'reward_close':float(info['reward_close']),**before,
+            **before,
         })
         if done or truncated:break
     summary=dict(info['episode_summary'])
