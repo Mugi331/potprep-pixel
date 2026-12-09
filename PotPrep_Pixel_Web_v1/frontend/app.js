@@ -3,10 +3,10 @@ import {lineChart,activityChart,movingMean} from './charts.js';
 const $=id=>document.getElementById(id);
 const SCENARIOS={weekday:'Weekday',weekend:'Weekend',holiday:'Holiday',surge:'Surprise Rush',drop:'Surprise Slowdown'};
 const CONTROLLER_LABEL={
-  'DQN_pure':'DQN · AI Only','DQN_late_stop':'DQN · Safety Rule','DQN_late_stop_surge':'DQN · Safety + Rush Support',
-  'PPO_pure':'PPO · AI Only','PPO_late_stop':'PPO · Safety Rule','PPO_late_stop_surge':'PPO · Safety + Rush Support',
-  'A2C_pure':'A2C · AI Only','A2C_late_stop':'A2C · Safety Rule','A2C_late_stop_surge':'A2C · Safety + Rush Support',
-  'Cutoff_20_15':'8:15 PM Prep Cutoff · Baseline'
+  'DQN_pure':'DQN · Pure RL','DQN_late_stop':'DQN + late-stop rule','DQN_late_stop_surge':'DQN + late-stop + surge support',
+  'PPO_pure':'PPO · Pure RL','PPO_late_stop':'PPO + late-stop rule','PPO_late_stop_surge':'PPO + late-stop + surge support',
+  'A2C_pure':'A2C · Pure RL','A2C_late_stop':'A2C + late-stop rule','A2C_late_stop_surge':'A2C + late-stop + surge support',
+  'Cutoff_20_15':'8:15 PM cutoff · Rule-only baseline'
 };
 const COLORS={'DQN':'#E68A58','PPO':'#91AE71','A2C':'#C9889B','Cutoff':'#8D7057'};
 const DETAIL={
@@ -119,7 +119,7 @@ function switchTab(name){
 function filteredRows(){
  const all=state.performance?.controllers||[];
  const filter=state.filter;
- let rows=all.filter(r=>filter==='all'||(filter==='core'&&(!r.controller.includes('_surge')))||(filter==='pure'&&r.controller.endsWith('_pure'))||(filter==='assist'&&r.controller.endsWith('_late_stop')));
+ let rows=all.filter(r=>filter==='all'||(filter==='core'&&(!r.controller.includes('_surge')))||(filter==='pure'&&r.controller.endsWith('_pure'))||(filter==='assist'&&r.policy_type==='rule_assisted_RL'));
  const order=['DQN_pure','DQN_late_stop','PPO_pure','PPO_late_stop','A2C_pure','A2C_late_stop','Cutoff_20_15'];
  return rows.sort((a,b)=>{
   const x=order.indexOf(a.controller),y=order.indexOf(b.controller);
@@ -135,6 +135,15 @@ function escapeHtml(s){return String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<'
 function renderPerformance(){
  if(!state.performance)return;
  const rows=filteredRows(), scenario=state.comparisonScenario;
+ const qualifying=(state.performance.controllers||[])
+   .filter(r=>Number(r.mean_daily_waste_rate)<=0.10 && Number(r.worst_scenario_fulfilment)>=0.90)
+   .sort((a,b)=>Number(a.mean_daily_waste_rate)-Number(b.mean_daily_waste_rate));
+ if(qualifying.length){
+   const best=qualifying[0];
+   $('performanceTakeaway').textContent=`Across all five development scenarios, the lowest-waste controller meeting both targets was ${CONTROLLER_LABEL[best.controller]||best.controller} (${pct(best.mean_daily_waste_rate,2)} mean daily waste; ${pct(best.worst_scenario_fulfilment,2)} lowest-scenario fulfilment). This compares the entire controller, including any external rules.`;
+ }else{
+   $('performanceTakeaway').textContent='No controller met both targets across all five development scenarios; inspect the trade-off below.';
+ }
  $('comparisonChart').innerHTML=rows.map(r=>{const x=rowInScenario(r),w=Number(x.mean_daily_waste_rate),f=Number(x.fulfilment_mean),label=escapeHtml(CONTROLLER_LABEL[r.controller]||r.controller);
   const color=r.controller.startsWith('DQN')?'#E68A58':r.controller.startsWith('PPO')?'#91AE71':r.controller.startsWith('A2C')?'#C9889B':'#987A61';
   return `<div class="comparison-item"><div class="comparison-head"><b>${label}</b><span>${pct(w)} waste</span></div><div class="compare-track"><div class="compare-fill" style="background:${color};width:${Math.min(100,w/.25*100)}%"></div></div><div class="comparison-foot"><span>${num(x.waste_sets_per_day,1)} discarded sets/day</span><span>${pct(f)} fulfilled</span></div></div>`;
@@ -142,12 +151,13 @@ function renderPerformance(){
  $('benchmarkBoard').innerHTML=rows.map(r=>{
   const x=rowInScenario(r),w=Number(x.mean_daily_waste_rate), f=Number(scenario==='all'?r.worst_scenario_fulfilment:x.fulfilment_mean);
   return `<div class="benchmark-line"><b>${escapeHtml(CONTROLLER_LABEL[r.controller]||r.controller)}</b>${tag(w<=.10)}${tag(f>=.90)}</div>`;
- }).join('')+`<p class="footnote" style="margin-top:12px">Left indicator: waste ≤10%. Right indicator: ${scenario==='all'?'worst-scenario':'selected-scenario'} fulfilment ≥90%.</p>`;
- $('resultsTable').querySelector('thead th:nth-child(5)').textContent=scenario==='all'?'Worst scenario':'This scenario';
+ }).join('')+`<p class="footnote" style="margin-top:12px">Left: waste ≤10%. Right: ${scenario==='all'?'lowest of five scenario mean fulfilment rates':'selected-scenario mean fulfilment'} ≥90%. Scenario filtering is exploratory; only "All scenarios" checks the complete project criterion.</p>`;
+ $('resultsTable').querySelector('thead th:nth-child(4)').textContent=scenario==='all'?'Overall mean fulfilment':'Scenario mean fulfilment';
+ $('resultsTable').querySelector('thead th:nth-child(5)').textContent=scenario==='all'?'Lowest scenario fulfilment':'Selected scenario (same rate)';
  $('resultsTable').querySelector('tbody').innerHTML=rows.map(r=>{
   const x=rowInScenario(r),w=Number(x.mean_daily_waste_rate),f=Number(x.fulfilment_mean),worst=Number(scenario==='all'?r.worst_scenario_fulfilment:f);
   const allPass= w<=.10&&worst>=.90;
-  return `<tr><td>${escapeHtml(CONTROLLER_LABEL[r.controller]||r.controller)}</td><td>${pct(w,2)}</td><td>${num(x.waste_sets_per_day,2)}</td><td>${pct(f,2)}</td><td>${pct(worst,2)}</td><td>${num(x.abandoned_per_day,2)}</td><td>${allPass?'<span class="tiny-pass">Both met</span>':`<span class="tiny-fail">${w>.10&&worst<.90?'Both below':w>.10?'Waste above target':'Service below target'}</span>`}</td></tr>`;
+  return `<tr><td>${escapeHtml(CONTROLLER_LABEL[r.controller]||r.controller)}</td><td>${pct(w,2)}</td><td>${num(x.waste_sets_per_day,2)}</td><td>${pct(f,2)}</td><td>${pct(worst,2)}</td><td>${num(x.abandoned_per_day,2)}</td><td>${allPass?'<span class="tiny-pass">'+(scenario==='all'?'Both met':'Scenario met')+'</span>':`<span class="tiny-fail">${w>.10&&worst<.90?'Both below':w>.10?'Waste above target':'Service below target'}</span>`}</td></tr>`;
  }).join('');
 }
 async function renderTraining(){
