@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: potprep-pixel
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: REPLAY_ONLY
+        value: '1'
