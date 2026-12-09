@@ -7,6 +7,7 @@
   <title>PotPrep · Prep smarter. Waste less.</title>
   <link rel="icon" href="/static/assets/brand/potprep_logo.webp" />
   <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="stylesheet" href="/static/audio.css" />
 </head>
 <body>
   <div class="app-shell">
@@ -21,7 +22,11 @@
         <button type="button" class="nav-button" data-tab="performance">📊 &nbsp;Performance</button>
         <button type="button" class="nav-button" data-tab="training">🧠 &nbsp;Training Lab</button>
       </nav>
-      <div class="topbar-right"><span class="version-pill">✳ PotPrep v1.5</span><span class="status-dot" aria-label="App ready"></span></div>
+      <div class="topbar-right">
+        <div class="audio-controls" aria-label="Audio settings">
+          <button type="button" id="bgmToggle" class="audio-toggle" aria-pressed="false">♫ Music off</button>
+          <button type="button" id="sfxToggle" class="audio-toggle" aria-pressed="true">♪ SFX on</button>
+        </div><span class="version-pill">✳ PotPrep v1.5</span><span class="status-dot" aria-label="App ready"></span></div>
     </header>
 
     <main>
@@ -105,5 +110,6 @@
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script type="module" src="/static/app.js"></script>
+  <script type="module" src="/static/audio.js"></script>
 </body>
 </html>
