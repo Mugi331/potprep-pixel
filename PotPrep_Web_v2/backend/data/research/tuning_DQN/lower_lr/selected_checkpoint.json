@@ -1,0 +1,6 @@
+{
+  "trial": "lower_lr",
+  "step": 44100,
+  "selected_model_sha256": "27981e56c3b41ac3a57daea806da7ffdaf41b7ac3c4c8c2f93b61948a28ed92c",
+  "elapsed_training_and_evaluation_seconds": 94.78341905999969
+}
