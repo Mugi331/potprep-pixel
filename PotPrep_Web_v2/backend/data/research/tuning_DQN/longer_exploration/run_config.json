@@ -1,0 +1,114 @@
+{
+  "owner": "WY",
+  "source_sha256": "81a214ad1036cd28d12586289665420ed15ba32a03e5aa9fa841de6569ba1167",
+  "original_checkpoint_sha256": "9cb73fc1e847fdf8ca80ba98f0fc6c2b14f1263afc36015f94f3a79b665ef89c",
+  "training_seed": 42,
+  "training_steps": 49000,
+  "checkpoint_interval": 4900,
+  "base": {
+    "learning_rate": 0.0001,
+    "gamma": 0.995,
+    "buffer_size": 50000,
+    "learning_starts": 1000,
+    "batch_size": 64,
+    "train_freq": 4,
+    "gradient_steps": 1,
+    "target_update_interval": 2000,
+    "exploration_initial_eps": 1.0,
+    "exploration_final_eps": 0.05,
+    "exploration_fraction": 0.5
+  },
+  "trials": {
+    "control": {},
+    "lower_lr": {
+      "learning_rate": 5e-05
+    },
+    "longer_exploration": {
+      "exploration_fraction": 0.75
+    },
+    "shorter_target_interval": {
+      "target_update_interval": 1000
+    }
+  },
+  "rationale": {
+    "lower_lr": "Investigate whether smaller network weight updates improve Q-value stability and reduce overproduction.",
+    "longer_exploration": "Investigate whether extended exploration allows DQN to discover more effective preparation strategies before converging towards a learned policy.",
+    "shorter_target_interval": "Investigate whether more frequent target network updates improve the responsiveness of TD target estimation and preparation decisions."
+  },
+  "environment": {
+    "opening_hour": 10,
+    "closing_hour": 22,
+    "decision_minutes": 15,
+    "preparation_minutes": 20,
+    "final_admission_minute": 660,
+    "seat_capacity": 50,
+    "max_action_sets": 8,
+    "simultaneous_prep_capacity": 12,
+    "reserved_storage_capacity": 30,
+    "opening_ready_sets": 0,
+    "preopening_minutes": 30,
+    "patience_min_minutes": 20,
+    "patience_max_minutes": 35,
+    "patience_grace_minutes": 5,
+    "dining_min_minutes": 40,
+    "dining_max_minutes": 60,
+    "reward_per_served": 6.0,
+    "cost_per_started_set": 4.0,
+    "cost_per_customer_wait_minute": 0.05,
+    "cost_per_ingredient_abandonment": 12.0,
+    "cost_per_unfulfilled_at_close": 12.0
+  },
+  "validation_seeds": [
+    7000,
+    7001,
+    7002,
+    7003,
+    7004,
+    7005,
+    7006,
+    7007
+  ],
+  "development_seeds": [
+    3000,
+    3001,
+    3002,
+    3003,
+    3004,
+    3005,
+    3006,
+    3007,
+    3008,
+    3009,
+    3010,
+    3011,
+    3012,
+    3013,
+    3014,
+    3015,
+    3016,
+    3017,
+    3018,
+    3019
+  ],
+  "heldout": "reserved, not evaluated",
+  "versions": {
+    "numpy": "2.4.6",
+    "gymnasium": "1.4.0",
+    "sb3": "2.9.2",
+    "torch": "2.14.1+cpu"
+  },
+  "trial": "longer_exploration",
+  "hyperparameters": {
+    "learning_rate": 0.0001,
+    "gamma": 0.995,
+    "buffer_size": 50000,
+    "learning_starts": 1000,
+    "batch_size": 64,
+    "train_freq": 4,
+    "gradient_steps": 1,
+    "target_update_interval": 2000,
+    "exploration_initial_eps": 1.0,
+    "exploration_final_eps": 0.05,
+    "exploration_fraction": 0.75
+  }
+}
