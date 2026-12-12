@@ -1,0 +1,6 @@
+{
+  "trial": "higher_entropy",
+  "step": 14700,
+  "selected_model_sha256": "b51b30e6c2ac007dfdfba8fe27630f6eb64678347393773af323c07becbe8c05",
+  "elapsed_training_and_evaluation_seconds": 90.24212407800019
+}

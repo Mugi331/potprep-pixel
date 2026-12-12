@@ -1,0 +1,104 @@
+{
+  "owner": "EQ",
+  "source_sha256": "81a214ad1036cd28d12586289665420ed15ba32a03e5aa9fa841de6569ba1167",
+  "original_checkpoint_sha256": "6e59d93c240dc671f8643941c227ba62c23e611e9788390d5e093e974efa7990",
+  "training_seed": 42,
+  "training_steps": 49000,
+  "checkpoint_interval": 4900,
+  "base": {
+    "learning_rate": 0.0007,
+    "gamma": 0.995,
+    "n_steps": 49,
+    "gae_lambda": 0.95,
+    "ent_coef": 0.01,
+    "vf_coef": 0.5
+  },
+  "trials": {
+    "control": {},
+    "lower_lr": {
+      "learning_rate": 0.0003
+    },
+    "higher_entropy": {
+      "ent_coef": 0.02
+    },
+    "higher_value_coef": {
+      "vf_coef": 0.75
+    }
+  },
+  "rationale": {
+    "lower_lr": "Investigate whether smaller actor and critic network updates improve learning stability and customer fulfilment across varying demand scenarios.",
+    "higher_entropy": "Investigate whether greater action diversity during training helps A2C discover preparation strategies that better balance food waste and customer fulfilment.",
+    "higher_value_coef": "Investigate whether greater emphasis on critic learning improves state-value estimation and advantage estimation, supporting more effective preparation decisions."
+  },
+  "environment": {
+    "opening_hour": 10,
+    "closing_hour": 22,
+    "decision_minutes": 15,
+    "preparation_minutes": 20,
+    "final_admission_minute": 660,
+    "seat_capacity": 50,
+    "max_action_sets": 8,
+    "simultaneous_prep_capacity": 12,
+    "reserved_storage_capacity": 30,
+    "opening_ready_sets": 0,
+    "preopening_minutes": 30,
+    "patience_min_minutes": 20,
+    "patience_max_minutes": 35,
+    "patience_grace_minutes": 5,
+    "dining_min_minutes": 40,
+    "dining_max_minutes": 60,
+    "reward_per_served": 6.0,
+    "cost_per_started_set": 4.0,
+    "cost_per_customer_wait_minute": 0.05,
+    "cost_per_ingredient_abandonment": 12.0,
+    "cost_per_unfulfilled_at_close": 12.0
+  },
+  "validation_seeds": [
+    7000,
+    7001,
+    7002,
+    7003,
+    7004,
+    7005,
+    7006,
+    7007
+  ],
+  "development_seeds": [
+    3000,
+    3001,
+    3002,
+    3003,
+    3004,
+    3005,
+    3006,
+    3007,
+    3008,
+    3009,
+    3010,
+    3011,
+    3012,
+    3013,
+    3014,
+    3015,
+    3016,
+    3017,
+    3018,
+    3019
+  ],
+  "heldout": "reserved, not evaluated",
+  "versions": {
+    "numpy": "2.4.6",
+    "gymnasium": "1.4.0",
+    "sb3": "2.9.2",
+    "torch": "2.14.1+cpu"
+  },
+  "trial": "higher_entropy",
+  "hyperparameters": {
+    "learning_rate": 0.0007,
+    "gamma": 0.995,
+    "n_steps": 49,
+    "gae_lambda": 0.95,
+    "ent_coef": 0.02,
+    "vf_coef": 0.5
+  }
+}
