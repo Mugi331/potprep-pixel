@@ -1,0 +1,6 @@
+{
+  "trial": "control",
+  "step": 32768,
+  "selected_model_sha256": "8d72c1dfd506855fb74bf687a0e05519761dfcbd62d9f8867de1ae47ddcce6b2",
+  "elapsed_training_and_evaluation_seconds": 102.40686467900014
+}
