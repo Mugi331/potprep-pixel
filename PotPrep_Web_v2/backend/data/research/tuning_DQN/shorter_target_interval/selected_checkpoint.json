@@ -1,0 +1,6 @@
+{
+  "trial": "shorter_target_interval",
+  "step": 49000,
+  "selected_model_sha256": "5aa900ede1d29211c16cab77f5e8d4f742388ea1eec7a2c5f3de8f8cadec89ef",
+  "elapsed_training_and_evaluation_seconds": 101.28020082600005
+}
