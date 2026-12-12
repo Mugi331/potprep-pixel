@@ -1,0 +1,6 @@
+{
+  "trial": "higher_value_coef",
+  "step": 49000,
+  "selected_model_sha256": "68aedfe724aaa28086f7d751f14aaff9736a28ea900ea5a63b77f3af70a9dff0",
+  "elapsed_training_and_evaluation_seconds": 88.5443329960001
+}
