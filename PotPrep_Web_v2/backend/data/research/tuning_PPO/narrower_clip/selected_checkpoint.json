@@ -1,0 +1,6 @@
+{
+  "trial": "narrower_clip",
+  "step": 49152,
+  "selected_model_sha256": "a2d824370d66eb65b448c1baa2fca5254bd41f1e177f03d199e2032419089fe0",
+  "elapsed_training_and_evaluation_seconds": 101.0258554650004
+}
