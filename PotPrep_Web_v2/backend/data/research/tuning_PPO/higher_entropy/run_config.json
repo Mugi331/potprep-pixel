@@ -1,0 +1,108 @@
+{
+  "owner": "JW",
+  "source_sha256": "81a214ad1036cd28d12586289665420ed15ba32a03e5aa9fa841de6569ba1167",
+  "original_checkpoint_sha256": "e8d18c2114bdbd6e3ac41a467014bb3888209d468adef23beeb07441d754f797",
+  "training_seed": 42,
+  "training_steps": 49152,
+  "checkpoint_interval": 4096,
+  "base": {
+    "learning_rate": 0.0003,
+    "gamma": 0.995,
+    "n_steps": 256,
+    "batch_size": 64,
+    "n_epochs": 10,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "ent_coef": 0.01
+  },
+  "trials": {
+    "control": {},
+    "lower_lr": {
+      "learning_rate": 0.0001
+    },
+    "higher_entropy": {
+      "ent_coef": 0.02
+    },
+    "narrower_clip": {
+      "clip_range": 0.1
+    }
+  },
+  "rationale": {
+    "lower_lr": "Investigate whether smaller actor and critic network updates improve learning stability and reduce unnecessary ingredient preparation.",
+    "higher_entropy": "Investigate whether encouraging greater action diversity during training allows PPO to discover more efficient preparation strategies and avoid premature convergence.",
+    "narrower_clip": "Investigate whether more conservative policy updates improve learning stability and lead to more consistent preparation decisions across varying demand conditions."
+  },
+  "environment": {
+    "opening_hour": 10,
+    "closing_hour": 22,
+    "decision_minutes": 15,
+    "preparation_minutes": 20,
+    "final_admission_minute": 660,
+    "seat_capacity": 50,
+    "max_action_sets": 8,
+    "simultaneous_prep_capacity": 12,
+    "reserved_storage_capacity": 30,
+    "opening_ready_sets": 0,
+    "preopening_minutes": 30,
+    "patience_min_minutes": 20,
+    "patience_max_minutes": 35,
+    "patience_grace_minutes": 5,
+    "dining_min_minutes": 40,
+    "dining_max_minutes": 60,
+    "reward_per_served": 6.0,
+    "cost_per_started_set": 4.0,
+    "cost_per_customer_wait_minute": 0.05,
+    "cost_per_ingredient_abandonment": 12.0,
+    "cost_per_unfulfilled_at_close": 12.0
+  },
+  "validation_seeds": [
+    7000,
+    7001,
+    7002,
+    7003,
+    7004,
+    7005,
+    7006,
+    7007
+  ],
+  "development_seeds": [
+    3000,
+    3001,
+    3002,
+    3003,
+    3004,
+    3005,
+    3006,
+    3007,
+    3008,
+    3009,
+    3010,
+    3011,
+    3012,
+    3013,
+    3014,
+    3015,
+    3016,
+    3017,
+    3018,
+    3019
+  ],
+  "heldout": "reserved, not evaluated",
+  "versions": {
+    "numpy": "2.4.6",
+    "gymnasium": "1.4.0",
+    "sb3": "2.9.2",
+    "torch": "2.14.1+cpu"
+  },
+  "trial": "higher_entropy",
+  "hyperparameters": {
+    "learning_rate": 0.0003,
+    "gamma": 0.995,
+    "n_steps": 256,
+    "batch_size": 64,
+    "n_epochs": 10,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "ent_coef": 0.02
+  }
+}
