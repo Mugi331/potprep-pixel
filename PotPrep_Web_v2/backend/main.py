@@ -8,8 +8,19 @@ from . import service
 
 ROOT=Path(__file__).resolve().parents[1]
 FRONTEND=ROOT/'frontend'
-app=FastAPI(title='PotPrep API',version='1.5.2',docs_url='/api/docs',redoc_url=None)
+app=FastAPI(title='PotPrep API',version='1.5.3',docs_url='/api/docs',redoc_url=None)
 app.mount('/static',StaticFiles(directory=str(FRONTEND)),name='static')
+
+@app.middleware('http')
+async def prevent_stale_frontend(request, call_next):
+    response = await call_next(request)
+    path = request.url.path
+    # HTML, executable UI and JSON must agree after a deployment. Large artwork/audio
+    # can retain normal cache behaviour; no need to re-download those each visit.
+    if path == '/' or path.startswith('/api/') or (path.startswith('/static/') and path.endswith(('.js', '.css', '.html'))):
+        response.headers['Cache-Control'] = 'no-store, max-age=0'
+    return response
+
 
 class FreshRequest(BaseModel):
     algorithm:str='Ensemble'
@@ -19,7 +30,7 @@ class FreshRequest(BaseModel):
 
 @app.get('/api/health')
 def health():
-    return {'status':'ok','app':'PotPrep','version':'1.5.2','replay_ready':True,
+    return {'status':'ok','app':'PotPrep','version':'1.5.3','replay_ready':True,
             'fresh_inference_enabled':service.inference_enabled()}
 
 @app.get('/api/config')
