@@ -1,8 +1,0 @@
--r requirements.txt
-# For fresh simulated days with the original Stable-Baselines3 checkpoints.
-# Install locally or on a sufficiently provisioned host; NOT recommended on Render Free.
-numpy>=1.26,<3
-pandas>=2.0,<3
-stable-baselines3>=2.3,<3
-gymnasium>=0.29,<2
-torch>=2.2,<3
