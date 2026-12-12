@@ -1,0 +1,98 @@
+{
+  "freeze_sha256": "5186e40a9001f50bb57aa3f2262a364f58301c212c4f531a3484080523b6bf36",
+  "heldout_evidence_sha256": {
+    "experiment_manifest.json": "993986a9116134de79d494ba2641655b83488a14673694656403c244df20cc08",
+    "all_episode_results.csv": "97f18d0ef73a4ff6125bba898e70324ffc147401566e74060457da51ceb92c2f"
+  },
+  "created_utc": "2026-12-12T00:28:07.973823+00:00",
+  "capacities": [
+    50,
+    40,
+    30
+  ],
+  "observation_capacity_denominator": 50,
+  "seeds": [
+    9000,
+    9001,
+    9002,
+    9003,
+    9004,
+    9005,
+    9006,
+    9007,
+    9008,
+    9009,
+    9010,
+    9011,
+    9012,
+    9013,
+    9014,
+    9015,
+    9016,
+    9017,
+    9018,
+    9019
+  ],
+  "scenarios": [
+    "weekday",
+    "weekend",
+    "holiday",
+    "surge",
+    "drop"
+  ],
+  "controllers": [
+    [
+      "DQN_control",
+      "late_stop"
+    ],
+    [
+      "PPO_entropy",
+      "late_stop"
+    ],
+    [
+      "A2C_control",
+      "late_stop_surge"
+    ],
+    [
+      "PA_mean",
+      "late_stop"
+    ],
+    [
+      "Cutoff_20_15",
+      "pure"
+    ]
+  ],
+  "environment": {
+    "opening_hour": 10,
+    "closing_hour": 22,
+    "decision_minutes": 15,
+    "preparation_minutes": 20,
+    "final_admission_minute": 660,
+    "seat_capacity": 50,
+    "max_action_sets": 8,
+    "simultaneous_prep_capacity": 12,
+    "reserved_storage_capacity": 30,
+    "opening_ready_sets": 0,
+    "preopening_minutes": 30,
+    "patience_min_minutes": 20,
+    "patience_max_minutes": 35,
+    "patience_grace_minutes": 5,
+    "dining_min_minutes": 40,
+    "dining_max_minutes": 60,
+    "reward_per_served": 6.0,
+    "cost_per_started_set": 4.0,
+    "cost_per_customer_wait_minute": 0.05,
+    "cost_per_ingredient_abandonment": 12.0,
+    "cost_per_unfulfilled_at_close": 12.0
+  },
+  "versions": {
+    "sb3": "2.9.2",
+    "numpy": "2.4.6",
+    "gymnasium": "1.4.0",
+    "torch": "2.14.1+cpu"
+  },
+  "status": "evaluation_completed",
+  "episode_count": 1500,
+  "baseline_reproduction": "passed",
+  "completed_utc": "2026-12-12T00:29:13.078029+00:00"
+}
