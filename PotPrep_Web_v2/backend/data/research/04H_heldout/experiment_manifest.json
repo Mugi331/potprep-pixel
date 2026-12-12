@@ -1,0 +1,128 @@
+{
+  "freeze_sha256": "5186e40a9001f50bb57aa3f2262a364f58301c212c4f531a3484080523b6bf36",
+  "freeze_id": "PotPrep_v1_5_04G",
+  "created_utc": "2026-12-11T05:06:37.505902+00:00",
+  "seeds": [
+    9000,
+    9001,
+    9002,
+    9003,
+    9004,
+    9005,
+    9006,
+    9007,
+    9008,
+    9009,
+    9010,
+    9011,
+    9012,
+    9013,
+    9014,
+    9015,
+    9016,
+    9017,
+    9018,
+    9019
+  ],
+  "scenarios": [
+    "weekday",
+    "weekend",
+    "holiday",
+    "surge",
+    "drop"
+  ],
+  "controllers": [
+    [
+      "DQN_control",
+      "pure"
+    ],
+    [
+      "DQN_control",
+      "late_stop"
+    ],
+    [
+      "DQN_control",
+      "late_stop_surge"
+    ],
+    [
+      "PPO_entropy",
+      "pure"
+    ],
+    [
+      "PPO_entropy",
+      "late_stop"
+    ],
+    [
+      "PPO_entropy",
+      "late_stop_surge"
+    ],
+    [
+      "A2C_control",
+      "pure"
+    ],
+    [
+      "A2C_control",
+      "late_stop"
+    ],
+    [
+      "A2C_control",
+      "late_stop_surge"
+    ],
+    [
+      "PA_mean",
+      "pure"
+    ],
+    [
+      "PA_mean",
+      "late_stop"
+    ],
+    [
+      "PA_mean",
+      "late_stop_surge"
+    ],
+    [
+      "Cutoff_20_15",
+      "pure"
+    ]
+  ],
+  "preferred_modes": {
+    "DQN_control": "late_stop",
+    "PPO_entropy": "late_stop",
+    "A2C_control": "late_stop_surge",
+    "PA_mean": "late_stop",
+    "Cutoff_20_15": "pure"
+  },
+  "versions": {
+    "sb3": "2.9.2",
+    "numpy": "2.4.6",
+    "gymnasium": "1.4.0",
+    "torch": "2.14.1+cpu"
+  },
+  "environment": {
+    "opening_hour": 10,
+    "closing_hour": 22,
+    "decision_minutes": 15,
+    "preparation_minutes": 20,
+    "final_admission_minute": 660,
+    "seat_capacity": 50,
+    "max_action_sets": 8,
+    "simultaneous_prep_capacity": 12,
+    "reserved_storage_capacity": 30,
+    "opening_ready_sets": 0,
+    "preopening_minutes": 30,
+    "patience_min_minutes": 20,
+    "patience_max_minutes": 35,
+    "patience_grace_minutes": 5,
+    "dining_min_minutes": 40,
+    "dining_max_minutes": 60,
+    "reward_per_served": 6.0,
+    "cost_per_started_set": 4.0,
+    "cost_per_customer_wait_minute": 0.05,
+    "cost_per_ingredient_abandonment": 12.0,
+    "cost_per_unfulfilled_at_close": 12.0
+  },
+  "status": "evaluation_completed",
+  "episode_count": 1300,
+  "matched_tapes": 100,
+  "completed_utc": "2026-12-11T05:07:32.975401+00:00"
+}
