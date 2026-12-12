@@ -1,6 +1,6 @@
-import {RestaurantScene} from './scene.js';
-import {activityChart} from './charts.js';
-import * as analytics from './analytics.js';
+import {RestaurantScene} from './scene.js?v=153';
+import {activityChart} from './charts.js?v=153';
+import * as analytics from './analytics.js?v=153';
 const $=id=>document.getElementById(id);
 const SCENARIOS={weekday:'Weekday',weekend:'Weekend',holiday:'Holiday',surge:'Surprise Rush',drop:'Surprise Slowdown'};
 const CONTROLLER_LABEL={
@@ -20,14 +20,14 @@ const state={config:null,day:null,performance:null,partitions:null,research:null
   minute:-30,speed:10,playing:false,lastAnimationTime:0,selectedId:null,filter:'preferred',comparisonScenario:'all',currentTab:'dashboard',
   requestToken:0,lastUiMinute:null,lastActivityBucket:null};
 const scene=new RestaurantScene($('restaurantCanvas'),person=>selectPerson(person));
-let toastTimer;
+let toastTimer,frameId=null;
 function toast(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),4000);}
 function fmtTime(minute){const n=600+Math.floor(Math.max(-30,minute));return `${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`;}
 function pct(v,d=1){return `${(Number(v||0)*100).toFixed(d)}%`;}
 function num(v,d=1){return Number(v||0).toFixed(d);}
 async function getJSON(url,opts={}){
- const r=await fetch(url,opts);
- let body;try{body=await r.json();}catch{body={detail:`HTTP ${r.status}`};}
+ const r=await fetch(url,{...opts,cache:'no-store'});
+ let body;try{body=await r.json();}catch{throw Error(`Invalid JSON response from ${url} (HTTP ${r.status})`);}
  if(!r.ok)throw Error(typeof body.detail==='string'?body.detail:`HTTP ${r.status}`);
  return body;
 }
@@ -41,7 +41,7 @@ function applyAdvancedFields(){
  $('demoAvailability').textContent=baseline?'Fixed cutoff is a conventional baseline, not a neural-network policy.':state.config?.fresh_inference_enabled?(state.source==='fresh'?'See how your selected AI handles a new restaurant day. Choose a random day for a different arrival pattern; the AI uses what it has already learned.':'Replay a recorded development day using the final frozen controllers.'):'Recorded playback is enabled. Fresh inference requires the NumPy/Gymnasium runtime and REPLAY_ONLY=0.';
 }
 async function loadDay(){
- const token=++state.requestToken;state.playing=false;updatePlayButton();
+ const token=++state.requestToken;pause();
  $('playBtn').disabled=true;$('playBtn').textContent='⏳ Loading';
  state.day=null;state.minute=-30;scene.setDay(null);closeProfile();syncDay();
  try{
@@ -50,17 +50,17 @@ async function loadDay(){
    state.day=value;state.minute=-30;state.lastUiMinute=null;state.lastActivityBucket=null;
    scene.setDay(value);updateScene();
    $('sceneDayTag').textContent=`${SCENARIOS[state.scenario]} · ${state.source==='archive'?'Recorded':'Freshly generated'}`;
-   $('playBtn').disabled=false;updatePlayButton();
+   $('playBtn').disabled=false;updatePlayButton();syncDay();
  }catch(e){if(token!==state.requestToken)return;state.day=null;$('playBtn').disabled=true;$('playBtn').textContent='Unavailable';syncDay();toast('Unable to load simulation: '+e.message);}
 }
 function updatePlayButton(){$('playBtn').textContent=state.playing?'❚❚ Pause':'▶ Play day';$('playBtn').disabled=!state.day;$('dayPlay').textContent=$('playBtn').textContent;$('dayPlay').disabled=!state.day;}
-function play(){if(!state.day)return;if(state.minute>=719.99){state.minute=-30;state.lastUiMinute=null;}state.playing=true;state.lastAnimationTime=performance.now();updatePlayButton();requestAnimationFrame(frame);}
-function pause(){state.playing=false;updatePlayButton();}
-function frame(now){if(!state.playing||!state.day)return;
+function play(){if(!state.day||state.playing)return;if(state.minute>=719.99){state.minute=-30;state.lastUiMinute=null;}state.playing=true;state.lastAnimationTime=performance.now();updatePlayButton();updateScene();syncDay();frameId=requestAnimationFrame(frame);}
+function pause(){state.playing=false;if(frameId!==null){cancelAnimationFrame(frameId);frameId=null;}updatePlayButton();$('sceneLiveText').textContent=`PAUSED · ${fmtTime(state.minute)}`;syncDay();}
+function frame(now){frameId=null;if(!state.playing||!state.day)return;
  const delta=Math.max(0,Math.min(.08,(now-state.lastAnimationTime)/1000));state.lastAnimationTime=now;
  state.minute=Math.min(720,state.minute+delta*state.speed);
  updateScene();if(state.minute>=720){pause();window.dispatchEvent(new Event('potprep:closing'));toast('Closing time! End-of-day waste and fulfilment are now available.');return;}
- requestAnimationFrame(frame);
+ frameId=requestAnimationFrame(frame);
 }
 function timelineAt(t){const xs=state.day?.timeline||[];if(!xs.length)return null;return xs[Math.max(0,Math.min(xs.length-1,Math.floor(t)+30))];}
 function decisionAt(t){const xs=state.day?.decisions||[];let target=null;for(const d of xs){if(Number(d.decision_minute)<=t)target=d;else break;}return target;}
@@ -120,7 +120,7 @@ function switchTab(name){
  document.querySelectorAll('.tab-page').forEach(el=>el.classList.toggle('active',el.id===`${name}-tab`));
  if(name==='day')syncDay();if(name==='performance')renderPerformance();if(name==='training')renderTraining(false);
 }
-function renderPerformance(){analytics.renderPerformance(state.partitions,state.research);}
+function renderPerformance(){try{analytics.renderPerformance(state.partitions,state.research);}catch(e){console.error('Performance rendering failed',e);$('performanceTakeaway').textContent='Unable to render performance: '+e.message;toast('Performance rendering failed: '+e.message);}}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[ch]));}
 async function renderTraining(reset=false){
  if(!state.research)return;
@@ -136,7 +136,7 @@ async function renderTraining(reset=false){
  $('checkpointNote').textContent='Loading recorded training run…';
  for(const id of ['rewardChart','trainingWasteChart','trainingServiceChart','abandonmentChart','trainingRejectionChart','trainingExtraChart','validationChart','trialConfig'])$(id).textContent='Loading…';
  try{const episodes=await getJSON(`/api/trial-history?algorithm=${encodeURIComponent(a)}&trial=${encodeURIComponent(t)}`);if(token!==state.trialToken)return;analytics.renderTrial(state.research,episodes);}
- catch(e){if(token!==state.trialToken)return;$('checkpointNote').textContent='Training records unavailable: '+e.message;toast(e.message);}
+ catch(e){if(token!==state.trialToken)return;console.error('Model Lab rendering failed',e);$('checkpointNote').textContent='Training records unavailable: '+e.message;toast('Model Lab: '+e.message);}
 }
 async function initialise(){
  try{state.config=await getJSON('/api/config');[state.partitions,state.research]=await Promise.all([getJSON('/api/partitions'),getJSON('/api/research')]);}catch(e){toast('Backend not available: '+e.message);return;}
@@ -161,12 +161,12 @@ async function initialise(){
  $('playBtn').addEventListener('click',()=>state.playing?pause():play());
  $('resetBtn').addEventListener('click',()=>{pause();state.minute=-30;state.lastUiMinute=null;updateScene();});
  $('profileClose').addEventListener('click',closeProfile);
- $('timeSeek').addEventListener('input',e=>{pause();state.minute=Number(e.target.value);state.lastUiMinute=null;updateScene();});
+ $('timeSeek').addEventListener('input',e=>{const minute=Number(e.target.value);pause();state.minute=minute;state.lastUiMinute=null;updateScene();});
  for(const id of ['partitionSelect','comparisonScenario','controllerFilter','scoreView','scenarioMetric'])$(id).addEventListener('change',renderPerformance);
  for(const id of ['stressModel','stressScenario','stressMetric'])$(id).addEventListener('change',()=>analytics.renderStress(state.research));
  $('trainingModel').addEventListener('change',()=>renderTraining(true));$('trialSelect').addEventListener('change',()=>renderTraining(false));
  $('tuningSplit').addEventListener('change',()=>analytics.renderTuning(state.research));$('ensembleMode').addEventListener('change',()=>analytics.renderEnsemble(state.research));$('generalMode').addEventListener('change',()=>analytics.renderGeneral(state.partitions,state.config));
- $('dayPlay').addEventListener('click',()=>state.playing?pause():play());$('dayReset').addEventListener('click',()=>{pause();state.minute=-30;state.lastUiMinute=null;updateScene();});$('daySeek').addEventListener('input',e=>{pause();state.minute=Number(e.target.value);state.lastUiMinute=null;updateScene();});
+ $('dayPlay').addEventListener('click',()=>state.playing?pause():play());$('dayReset').addEventListener('click',()=>{pause();state.minute=-30;state.lastUiMinute=null;updateScene();});$('daySeek').addEventListener('input',e=>{const minute=Number(e.target.value);pause();state.minute=minute;state.lastUiMinute=null;updateScene();});
  for(let s=3000;s<=3019;s++){const opt=document.createElement('option');opt.value=s;opt.textContent=`Day seed ${s}`;if(s===3000){$('seedSelect').innerHTML='';} $('seedSelect').append(opt);}
  $('seedSelect').add(new Option('🎲 New random simulated day', 'random'));
  $('seedSelect').value='3000';applyAdvancedFields();await loadDay();
