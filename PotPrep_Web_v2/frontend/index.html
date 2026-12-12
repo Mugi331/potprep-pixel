@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#FFF4E5" />
+  <title>PotPrep · Prep smarter. Waste less.</title>
+  <link rel="icon" href="/static/assets/brand/potprep_logo.webp" />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="stylesheet" href="/static/audio.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">
+          <img src="/static/assets/brand/potprep_logo.webp" alt="PotPrep logo" />
+        </div>
+      </div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button type="button" class="nav-button is-active" data-tab="dashboard">🍲 &nbsp;Simulation</button>
+        <button type="button" class="nav-button" data-tab="day">📈 &nbsp;Day Analysis</button>
+        <button type="button" class="nav-button" data-tab="performance">📊 &nbsp;Performance</button>
+        <button type="button" class="nav-button" data-tab="training">🧠 &nbsp;Model Lab</button>
+      </nav>
+      <div class="topbar-right">
+        <div class="audio-controls" aria-label="Audio settings">
+          <button type="button" id="bgmToggle" class="audio-toggle" aria-pressed="false">♫ Music off</button>
+          <button type="button" id="sfxToggle" class="audio-toggle" aria-pressed="true">♪ SFX on</button>
+        </div><span class="version-pill">✳ PotPrep v1.5.2</span><span class="status-dot" aria-label="App ready"></span></div>
+    </header>
+
+    <main>
+      <section id="dashboard-tab" class="tab-page active">
+        <div class="section-heading"><div><p class="eyebrow">WELCOME TO OUR MINI HOTPOT SHOP</p><h1>The restaurant is yours. <span>Let's prep! ♡</span></h1><p class="muted intro-copy">See how the kitchen, guests and preparation decisions interact throughout the day.</p></div><div class="clock-board"><span class="clock-emoji">🕘</span><div><strong id="clockText">09:30</strong><small id="admissionStatus">Pre-opening preparation</small></div></div></div>
+
+        <div class="controls-card">
+          <div class="control-group"><label for="modelSelect">Kitchen controller</label><select id="modelSelect"><option value="Ensemble" selected>Ensemble (PPO + A2C) · Recommended</option><option value="PPO">PPO · Policy Learner</option><option value="DQN">DQN · Value Learner</option><option value="A2C">A2C · Actor-Critic</option><option value="Cutoff">8:15 PM Prep Cutoff · Baseline</option></select></div>
+          <div class="control-group"><label for="scenarioSelect">Today's demand</label><select id="scenarioSelect"><option value="weekday">☀️ Weekday</option><option value="weekend">🌿 Weekend</option><option value="holiday">🎉 Holiday</option><option value="surge">⚡ Surprise rush</option><option value="drop">🍂 Surprise slowdown</option></select></div>
+          <div class="control-group speed-group"><label for="speedSelect">Playback pace</label><select id="speedSelect"><option value="1.5">Cozy · 1.5 min/s</option><option value="4">Normal · 4 min/s</option><option value="10" selected>Fast · 10 min/s</option><option value="20">Very fast · 20 min/s</option></select></div>
+          <div class="play-actions"><button type="button" id="resetBtn" class="button ghost" title="Restart this day">↺</button><button type="button" id="playBtn" class="button primary">▶ Play day</button></div>
+        </div>
+        <details class="advanced-panel" id="advancedPanel"><summary>⚙ &nbsp; Advanced Settings <span class="summary-hint">Operation mode, replay source and seed</span></summary>
+          <div class="advanced-grid">
+            <div class="control-group"><label for="operationSelect">Operation mode <span class="help" title="Pure RL, Late-stop, or Late-stop with Surge Support">ⓘ</span></label><select id="operationSelect"><option value="late_stop">AI + Late-stop</option><option value="pure">AI Only · Pure RL</option><option value="late_stop_surge">AI + Late-stop &amp; Surge Support</option></select><small id="operationDescription">Stops new preparation after 9:00 PM when no guests are waiting.</small></div>
+            <div class="control-group"><label for="sourceSelect">Simulation source</label><select id="sourceSelect"><option value="archive">Replay recorded day</option><option value="fresh">Run new simulated day</option></select><small>Recorded = instant replay. New = frozen model inference.</small></div>
+            <div class="control-group"><label for="seedSelect">Day schedule</label><select id="seedSelect"><option value="3000">Day seed 3000 · recorded</option></select><small>Seed 3000 is the recorded-day replay.</small></div>
+            <div class="demo-note" id="demoAvailability">Archive playback ready. The trained models remain frozen.</div>
+          </div>
+        </details>
+        <div class="metric-grid" aria-label="Restaurant status">
+          <article class="metric-card"><div class="metric-label">🥬 Ready sets</div><strong id="mReady">0</strong><small>Ready to serve</small></article>
+          <article class="metric-card"><div class="metric-label">🍳 Assembling</div><strong id="mWip">0</strong><small>20-minute preparation</small></article>
+          <article class="metric-card"><div class="metric-label">⏳ Waiting guests</div><strong id="mWaiting">0</strong><small>Awaiting ingredients</small></article>
+          <article class="metric-card"><div class="metric-label">🪑 Dining</div><strong id="mDining">0</strong><small>Occupied seats</small></article>
+          <article class="metric-card"><div class="metric-label">🍲 Served today</div><strong id="mServed">0</strong><small>Completed orders</small></article>
+        </div>
+
+        <div class="workspace-grid">
+          <section class="restaurant-wrap">
+            <div class="panel-heading"><div><h2>🏠 Mini Hotpot Restaurant</h2><span class="panel-caption">Click any guest for their profile · Capacity: 50 guests</span></div><span class="warm-tag" id="sceneDayTag">Weekday · Recorded</span></div>
+            <div class="scene-frame" id="sceneFrame">
+              <canvas id="restaurantCanvas" width="1280" height="720" aria-label="Animated restaurant with capacity for 50 guests" role="img"></canvas>
+              <div class="scene-corner-status"><span class="live-blip"></span><span id="sceneLiveText">PAUSED · 09:30</span></div>
+              <div class="scene-event-overlay" id="sceneEvents" aria-live="polite"></div>
+              <aside class="customer-profile hidden" id="customerProfile" aria-label="Customer details">
+                <button class="profile-close" id="profileClose" aria-label="Close customer profile">✕</button>
+                <img id="profileImage" src="/static/assets/characters/boy1_profile.png" alt="Customer portrait" />
+                <div class="profile-name" id="profileName">cust1</div><span id="profileStatus" class="profile-status">Waiting</span>
+                <div class="profile-detail"><span>Assigned seat</span><strong id="profileSeat">Table 01</strong></div>
+                <div class="profile-detail"><span>Arrived</span><strong id="profileArrival">10:10</strong></div>
+                <div class="profile-detail"><span>Patience limit</span><strong id="profileLimit">29 min</strong></div>
+                <div class="profile-detail"><span>Time waiting</span><strong id="profileWait">2 min</strong></div>
+                <div class="profile-hp-label"><span>♡ Patience HP</span><strong id="profileHpPct">93%</strong></div>
+                <div class="hp-track"><div id="profileHpFill" class="hp-fill" style="width:93%"></div></div>
+                <p class="profile-note" id="profileNote">Waiting for ingredient sets.</p>
+              </aside>
+            </div>
+            <div class="scene-timeline"><span id="startClock">09:30</span><input id="timeSeek" type="range" min="-30" max="720" step="1" value="-30" aria-label="Seek simulated restaurant time"/><span>22:00</span></div>
+            <div class="scene-footer-stats"><div><span>Sets started today</span><strong id="mStarted">0</strong></div><div><span>Abandoned</span><strong id="mAbandoned">0</strong></div><div><span>Rejected · full seats</span><strong id="mRejected">0</strong></div><div><span>Current day waste*</span><strong id="mWaste">—</strong></div></div>
+            <p class="footnote">*Final discarded sets are counted at closing. Prepared sets still in stock during the day aren't necessarily waste.</p>
+          </section>
+          <aside class="right-rail">
+            <section class="side-card"><div class="side-title"><h3>🧠 Latest preparation decision</h3><span id="lastDecisionTime" class="mini-timestamp">09:30</span></div>
+              <div class="decision-flow"><div><small id="rawActionLabel">AI requested</small><strong id="dRaw">—</strong></div><span class="flow-arrow">→</span><div><small>Supervisor approved</small><strong id="dApproved">—</strong></div><span class="flow-arrow">→</span><div><small>Kitchen started</small><strong id="dExecuted">—</strong></div></div>
+              <div class="override-note" id="decisionNote">Choose a model and play the day to inspect its decisions.</div><div class="tiny-meta" id="decisionReward">Interval reward: —</div>
+            </section>
+            <section class="side-card activity-card"><div class="side-title"><h3>📈 Kitchen & queue activity</h3><span class="mini-timestamp">Last 150 min</span></div><div id="activityChart" class="svg-chart"></div><div class="chart-legend"><span><i style="background:#8EAB70"></i>Ready</span><span><i style="background:#E59A69"></i>Assembling</span><span><i style="background:#C67C82"></i>Waiting</span></div></section>
+            <section class="side-card gentle-tip"><div class="side-title"><h3>🌱 Kitchen guide</h3></div><p><b>Ready</b> = sets available now. <b>Assembling</b> = sets finishing in up to 20 min. The AI proposes a quantity at each decision; optional supervisory rules can stop late preparation or respond to demand surges.</p></section>
+          </aside>
+        </div>
+      </section>
+
+      <section id="day-tab" class="tab-page">
+        <div class="section-heading"><div><p class="eyebrow">CURRENT DAY · SYNCHRONISED PLAYBACK</p><h1>Your kitchen <span>today ♡</span></h1><p class="muted intro-copy">Follow the selected restaurant day, minute by minute. These results never change the frozen research benchmarks.</p></div><span class="warm-tag" id="dayIdentity">No day loaded</span></div>
+        <div class="content-card day-controls"><strong id="dayClock">09:30</strong><button id="dayPlay" class="button primary" type="button" disabled>▶ Play day</button><button id="dayReset" class="button ghost" type="button" disabled>↺ Restart</button><input id="daySeek" type="range" min="-30" max="720" value="-30" aria-label="Seek current day" disabled></div>
+        <div id="dayMetrics" class="analytics-kpis"></div>
+        <div class="performance-grid"><section class="content-card"><div class="card-heading"><h2>🥬 Kitchen activity</h2><small>Ready, assembling and waiting counts through the current minute.</small></div><div id="dayKitchen"></div></section><section class="content-card"><div class="card-heading"><h2>🧠 Preparation decisions</h2><small>Raw, approved and executed sets; constituent actions for Ensemble.</small></div><div id="dayDecisions"></div></section><section class="content-card"><div class="card-heading"><h2>🚶 Customer flow</h2><small>Cumulative arrivals, service and losses.</small></div><div id="dayFlow"></div></section><section class="content-card"><div class="card-heading"><h2>📈 Cumulative reward</h2><small>Reward accrued up to the playback clock, not future intervals.</small></div><div id="dayReward"></div></section><section class="content-card"><div class="card-heading"><h2>🍲 Customer outcomes</h2><small>Waiting guests remain unresolved until served or lost.</small></div><div id="dayOutcomes"></div></section><section class="content-card"><div class="card-heading"><h2>🌸 Daily benchmark</h2><small>At closing: this day versus the same controller, mode and scenario in the held-out test.</small></div><div id="dayBenchmark"></div></section></div></section>
+      <section id="performance-tab" class="tab-page">
+        <div class="section-heading"><div><p class="eyebrow">MODEL EVALUATION · FROZEN RESEARCH</p><h1>What worked, and <span>what didn’t?</span></h1><p class="muted intro-copy">Compare identical frozen policies across matched evaluation schedules. Fresh simulations never modify these results.</p></div><span class="warm-tag">📚 04J evidence</span></div>
+        <div class="benchmark-row"><div class="benchmark-box"><span>Waste target</span><strong>≤ 10%</strong><small>Overall mean daily waste</small></div><div class="benchmark-box"><span>Service target</span><strong>≥ 90%</strong><small>Mean fulfilment in every scenario</small></div><div class="benchmark-box benchmark-callout"><span>Recommended: Ensemble + Late-stop</span><p>Balanced RL controller, not the winner on every metric. Fixed cutoff remains a competitive baseline.</p></div></div>
+        <div class="section-toolbar"><label class="control-group inline-select">Evaluation partition<select id="partitionSelect"><option value="heldout">Held-out test</option><option value="development">Development</option><option value="validation">Validation</option><option value="training_reference">Training reference</option></select></label><label class="control-group inline-select">Scenario<select id="comparisonScenario"><option value="all">All scenarios</option><option value="weekday">Weekday</option><option value="weekend">Weekend</option><option value="holiday">Holiday</option><option value="surge">Surprise rush</option><option value="drop">Surprise slowdown</option></select></label><label class="control-group inline-select">Controllers<select id="controllerFilter"><option value="preferred">Preferred modes</option><option value="pure">Pure RL + baseline</option><option value="all">All 13 configurations</option><option value="assist">RL + external rules</option></select></label></div><p id="performanceTakeaway" class="footnote"></p>
+        <div class="performance-grid"><section class="content-card"><div class="card-heading"><h2>🌸 Waste–service trade-off</h2><small>All-scenario mean waste vs minimum scenario service. Shaded region marks the thresholds; scenario-only selections are exploratory.</small></div><div id="comparisonChart"></div></section><section class="content-card"><div class="card-heading"><h2>🎯 Target checks</h2><small>Complete study targets only apply across all five scenarios.</small></div><div id="benchmarkBoard"></div></section></div>
+        <section class="content-card"><div class="card-heading"><h2>📋 Controller scorecard</h2></div><label class="control-group inline-select">Metric group<select id="scoreView"><option value="overview">Overview</option><option value="service">Customer service</option><option value="operations">Operational efficiency</option></select></label><div id="resultsTable" class="table-scroll"></div></section>
+        <section class="content-card"><div class="card-heading"><h2>🌦 Scenario comparison</h2><small>Five demand scenarios · selected partition and controller filter</small></div><label class="control-group inline-select">Metric<select id="scenarioMetric"><option value="mean_waste_rate">Waste rate</option><option value="mean_service_rate">Mean fulfilment</option><option value="mean_arrival_coverage">Arrival coverage</option><option value="mean_abandoned">Abandoned/day</option><option value="mean_capacity_rejected">Rejected/day</option><option value="mean_lost_sales">Lost sales/day</option><option value="mean_wait">Mean served wait</option><option value="mean_daily_p95_wait">Mean daily P95 wait</option><option value="mean_reward">Cumulative reward</option><option value="mean_ready_shortage_rate">Ready shortage rate</option><option value="mean_overrides">Overrides/day</option></select></label><div id="scenarioChart"></div></section>
+        <section class="content-card"><div class="card-heading"><h2>🪑 Capacity & robustness</h2><small>04I · 100 matched held-out schedules per capacity and preferred controller · capacity 50 / 40 / 30. This is a separate intervention, not an independent test split.</small></div><div class="section-toolbar"><label class="control-group inline-select">Controller<select id="stressModel"><option value="Ensemble">Ensemble</option><option value="DQN">DQN</option><option value="PPO">PPO</option><option value="A2C">A2C</option><option value="Cutoff">Fixed cutoff</option></select></label><label class="control-group inline-select">Scenario<select id="stressScenario"><option value="all">All scenarios</option><option value="weekday">Weekday</option><option value="weekend">Weekend</option><option value="holiday">Holiday</option><option value="surge">Surprise rush</option><option value="drop">Surprise slowdown</option></select></label><label class="control-group inline-select">Metric<select id="stressMetric"><option value="mean_waste_rate">Waste rate</option><option value="mean_service_rate">Mean fulfilment</option><option value="min_scenario_service">Worst-scenario fulfilment</option><option value="mean_arrival_coverage">Arrival coverage</option><option value="mean_abandoned">Abandoned/day</option><option value="mean_capacity_rejected">Rejected/day</option><option value="mean_lost_sales">Lost sales/day</option><option value="mean_wait">Mean served wait</option><option value="mean_daily_p95_wait">Mean daily P95 wait</option><option value="mean_reward">Cumulative reward</option><option value="mean_ready_shortage_rate">Ready shortage rate</option><option value="mean_overrides">Overrides/day</option></select></label></div><div class="performance-grid"><div id="stressChart"></div><div id="stressLoss" class="table-scroll"></div></div><p id="stressNote" class="footnote"></p><details><summary>Paired capacity differences &amp; 95% confidence intervals (all scenarios)</summary><div id="stressCI" class="table-scroll"></div></details></section>
+        <section class="content-card"><details><summary>Held-out paired comparisons · Ensemble minus alternatives</summary><p class="footnote">95% stratified bootstrap intervals on matched schedules; conditional on frozen checkpoints, not training-seed variability.</p><div id="heldoutCI" class="table-scroll"></div></details></section>
+        <p class="footnote">Pure RL is still subject to kitchen limits. Late-stop and surge support are external rules. Fulfilment = served / admitted; arrival coverage = served / arrivals. Capacity rejection is not directly penalised. These simulated results do not establish real-world effectiveness.</p>
+      </section>
+      <section id="training-tab" class="tab-page">
+        <div class="section-heading"><div><p class="eyebrow">MODEL LAB · LEARNING & REFINEMENT</p><h1>Inside the <span>training kitchen 🧠</span></h1><p class="muted intro-copy">Explore actual training histories, controlled tuning experiments and frozen-model generalisation.</p></div><label class="control-group inline-select">Model<select id="trainingModel"><option value="DQN">DQN</option><option value="PPO">PPO</option><option value="A2C">A2C</option><option value="Ensemble">Ensemble</option></select></label></div>
+        <div id="individualLab"><div class="section-toolbar"><label class="control-group inline-select">Training run<select id="trialSelect"></select></label><span id="checkpointNote" class="footnote"></span></div>
+        <div class="training-grid"><section class="content-card"><div class="card-heading"><h2>📈 Episode reward</h2><small>30-episode moving mean · dashed line marks this run’s selected checkpoint.</small></div><div id="rewardChart"></div></section><section class="content-card"><div class="card-heading"><h2>🍃 Waste rate</h2><small>30-episode moving mean · actual training episodes.</small></div><div id="trainingWasteChart"></div></section><section class="content-card"><div class="card-heading"><h2>🍲 Fulfilment</h2><small>30-episode moving mean · actual training episodes.</small></div><div id="trainingServiceChart"></div></section><section class="content-card"><div class="card-heading"><h2>⏳ Abandoned customers</h2><small>30-episode moving mean · actual training episodes.</small></div><div id="abandonmentChart"></div></section><section class="content-card"><div class="card-heading"><h2>🪑 Rejected customers</h2><small>30-episode moving mean · actual training episodes.</small></div><div id="trainingRejectionChart"></div></section><section class="content-card" id="explorationCard"><div class="card-heading"><h2>🎲 Epsilon exploration</h2><small>Recorded DQN epsilon values</small></div><div id="trainingExtraChart"></div></section></div>
+        <div class="training-grid"><section class="content-card"><div class="card-heading"><h2>🎯 Validation checkpoints</h2><small>40 matched validation schedules per checkpoint · selected point marked.</small></div><div id="validationChart"></div></section><section class="content-card"><div class="card-heading"><h2>🔧 Training configuration</h2><small>Actual hyperparameters and controlled-trial rationale.</small></div><div id="trialConfig"></div></section></div>
+        <section class="content-card"><div class="card-heading"><h2>🧪 Hyperparameter optimisation</h2><small>Pure RL, matched development or validation schedules. Archived reference and all four controlled runs.</small></div><label class="control-group inline-select">Partition<select id="tuningSplit"><option value="development">Development</option><option value="validation">Validation</option></select></label><div id="tuningChart"></div><div id="tuningTable" class="table-scroll"></div></section></div>
+        <section id="ensembleLab" class="content-card" hidden><div class="card-heading"><h2>🔗 Ensemble investigation</h2><small>04F · four candidate combinations and dedicated constituent networks · no joint neural-network training.</small></div><label class="control-group inline-select">Operating mode<select id="ensembleMode"><option value="pure">Pure RL</option><option value="late_stop">Late-stop</option><option value="late_stop_surge">Late-stop & surge support</option></select></label><div id="ensembleChart"></div><div id="ensembleTable" class="table-scroll"></div><p class="footnote">PA Mean = equal-weight PPO Clip + A2C Lower LR, rounded half-up. The standalone checkpoints are different. Candidate selection used development and validation, not the held-out test.</p></section>
+        <section class="content-card"><div class="card-heading"><h2>🌱 Model Generalisation</h2><small>Same final frozen weights on four partitions. Training reference is reconstructed from familiar schedules, not the original changing-policy training logs.</small></div><label class="control-group inline-select">Operating mode<select id="generalMode"><option value="pure">Pure RL</option><option value="preferred">Preferred mode</option><option value="late_stop">Late-stop</option><option value="late_stop_surge">Late-stop & surge support</option></select></label><p id="generalNote" class="footnote"></p><div class="training-grid" id="generalCharts"></div><div class="table-scroll" id="generalTable"></div></section>
+        <section class="content-card training-explainer"><div class="card-heading"><h2>📝 What is being learned?</h2></div><div class="training-intro"><div id="trainingMechanismIcon" class="mechanism-icon">🧠</div><div><h2 id="trainingMechanismTitle"></h2><p id="trainingMechanismText"></p></div></div><div id="mechanismBullets"></div><div class="reward-formula"><strong>Reward accounting · fixed coefficients</strong><code>−4 × sets actually started + 6 × customers served − 0.05 × waiting customer-minutes − 12 × ingredient abandonments</code><small>Historical simulator retains an inactive closing-unfulfilled penalty. Capacity rejection has no direct penalty; food waste is not charged twice. Single training seed; synthetic demand and FIFO-head patience behaviour limit generalisation claims.</small></div></section>
+      </section>
+    </main>
+    <footer class="site-footer"><span>🍲 PotPrep · Mini-hotpot ingredient preparation with RL</span><span>Developed for academic simulation · 2026</span></footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/static/app.js"></script>
+  <script type="module" src="/static/audio.js"></script>
+</body>
+</html>
