@@ -1,0 +1,1175 @@
+{
+  "runtime": "isolated Gymnasium test shim; NumPy 2.3.5; no SB3 rerun",
+  "results": [
+    {
+      "partition": "development",
+      "algorithm": "DQN",
+      "mode": "pure",
+      "scenario": "weekday",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "DQN",
+      "mode": "pure",
+      "scenario": "weekend",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "DQN",
+      "mode": "pure",
+      "scenario": "holiday",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "DQN",
+      "mode": "pure",
+      "scenario": "surge",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "DQN",
+      "mode": "pure",
+      "scenario": "drop",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "DQN",
+      "mode": "late_stop",
+      "scenario": "weekday",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "DQN",
+      "mode": "late_stop",
+      "scenario": "weekend",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "DQN",
+      "mode": "late_stop",
+      "scenario": "holiday",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "DQN",
+      "mode": "late_stop",
+      "scenario": "surge",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "DQN",
+      "mode": "late_stop",
+      "scenario": "drop",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "DQN",
+      "mode": "late_stop_surge",
+      "scenario": "weekday",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "DQN",
+      "mode": "late_stop_surge",
+      "scenario": "weekend",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "DQN",
+      "mode": "late_stop_surge",
+      "scenario": "holiday",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "DQN",
+      "mode": "late_stop_surge",
+      "scenario": "surge",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "DQN",
+      "mode": "late_stop_surge",
+      "scenario": "drop",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "PPO",
+      "mode": "pure",
+      "scenario": "weekday",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "PPO",
+      "mode": "pure",
+      "scenario": "weekend",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "PPO",
+      "mode": "pure",
+      "scenario": "holiday",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "PPO",
+      "mode": "pure",
+      "scenario": "surge",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "PPO",
+      "mode": "pure",
+      "scenario": "drop",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "PPO",
+      "mode": "late_stop",
+      "scenario": "weekday",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "PPO",
+      "mode": "late_stop",
+      "scenario": "weekend",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "PPO",
+      "mode": "late_stop",
+      "scenario": "holiday",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "PPO",
+      "mode": "late_stop",
+      "scenario": "surge",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "PPO",
+      "mode": "late_stop",
+      "scenario": "drop",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "PPO",
+      "mode": "late_stop_surge",
+      "scenario": "weekday",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "PPO",
+      "mode": "late_stop_surge",
+      "scenario": "weekend",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "PPO",
+      "mode": "late_stop_surge",
+      "scenario": "holiday",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "PPO",
+      "mode": "late_stop_surge",
+      "scenario": "surge",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "PPO",
+      "mode": "late_stop_surge",
+      "scenario": "drop",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "A2C",
+      "mode": "pure",
+      "scenario": "weekday",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "A2C",
+      "mode": "pure",
+      "scenario": "weekend",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "A2C",
+      "mode": "pure",
+      "scenario": "holiday",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "A2C",
+      "mode": "pure",
+      "scenario": "surge",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "A2C",
+      "mode": "pure",
+      "scenario": "drop",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "A2C",
+      "mode": "late_stop",
+      "scenario": "weekday",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "A2C",
+      "mode": "late_stop",
+      "scenario": "weekend",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "A2C",
+      "mode": "late_stop",
+      "scenario": "holiday",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "A2C",
+      "mode": "late_stop",
+      "scenario": "surge",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "A2C",
+      "mode": "late_stop",
+      "scenario": "drop",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "A2C",
+      "mode": "late_stop_surge",
+      "scenario": "weekday",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "A2C",
+      "mode": "late_stop_surge",
+      "scenario": "weekend",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "A2C",
+      "mode": "late_stop_surge",
+      "scenario": "holiday",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "A2C",
+      "mode": "late_stop_surge",
+      "scenario": "surge",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "A2C",
+      "mode": "late_stop_surge",
+      "scenario": "drop",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "Ensemble",
+      "mode": "pure",
+      "scenario": "weekday",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "Ensemble",
+      "mode": "pure",
+      "scenario": "weekend",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "Ensemble",
+      "mode": "pure",
+      "scenario": "holiday",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "Ensemble",
+      "mode": "pure",
+      "scenario": "surge",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "Ensemble",
+      "mode": "pure",
+      "scenario": "drop",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "Ensemble",
+      "mode": "late_stop",
+      "scenario": "weekday",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "Ensemble",
+      "mode": "late_stop",
+      "scenario": "weekend",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "Ensemble",
+      "mode": "late_stop",
+      "scenario": "holiday",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "Ensemble",
+      "mode": "late_stop",
+      "scenario": "surge",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "Ensemble",
+      "mode": "late_stop",
+      "scenario": "drop",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "Ensemble",
+      "mode": "late_stop_surge",
+      "scenario": "weekday",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "Ensemble",
+      "mode": "late_stop_surge",
+      "scenario": "weekend",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "Ensemble",
+      "mode": "late_stop_surge",
+      "scenario": "holiday",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "Ensemble",
+      "mode": "late_stop_surge",
+      "scenario": "surge",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "Ensemble",
+      "mode": "late_stop_surge",
+      "scenario": "drop",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "Cutoff",
+      "mode": "pure",
+      "scenario": "weekday",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "Cutoff",
+      "mode": "pure",
+      "scenario": "weekend",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "Cutoff",
+      "mode": "pure",
+      "scenario": "holiday",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "Cutoff",
+      "mode": "pure",
+      "scenario": "surge",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "development",
+      "algorithm": "Cutoff",
+      "mode": "pure",
+      "scenario": "drop",
+      "seed": 3000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "DQN",
+      "mode": "pure",
+      "scenario": "weekday",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "DQN",
+      "mode": "pure",
+      "scenario": "weekend",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "DQN",
+      "mode": "pure",
+      "scenario": "holiday",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "DQN",
+      "mode": "pure",
+      "scenario": "surge",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "DQN",
+      "mode": "pure",
+      "scenario": "drop",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "DQN",
+      "mode": "late_stop",
+      "scenario": "weekday",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "DQN",
+      "mode": "late_stop",
+      "scenario": "weekend",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "DQN",
+      "mode": "late_stop",
+      "scenario": "holiday",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "DQN",
+      "mode": "late_stop",
+      "scenario": "surge",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "DQN",
+      "mode": "late_stop",
+      "scenario": "drop",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "DQN",
+      "mode": "late_stop_surge",
+      "scenario": "weekday",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "DQN",
+      "mode": "late_stop_surge",
+      "scenario": "weekend",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "DQN",
+      "mode": "late_stop_surge",
+      "scenario": "holiday",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "DQN",
+      "mode": "late_stop_surge",
+      "scenario": "surge",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "DQN",
+      "mode": "late_stop_surge",
+      "scenario": "drop",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "PPO",
+      "mode": "pure",
+      "scenario": "weekday",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "PPO",
+      "mode": "pure",
+      "scenario": "weekend",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "PPO",
+      "mode": "pure",
+      "scenario": "holiday",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "PPO",
+      "mode": "pure",
+      "scenario": "surge",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "PPO",
+      "mode": "pure",
+      "scenario": "drop",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "PPO",
+      "mode": "late_stop",
+      "scenario": "weekday",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "PPO",
+      "mode": "late_stop",
+      "scenario": "weekend",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "PPO",
+      "mode": "late_stop",
+      "scenario": "holiday",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "PPO",
+      "mode": "late_stop",
+      "scenario": "surge",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "PPO",
+      "mode": "late_stop",
+      "scenario": "drop",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "PPO",
+      "mode": "late_stop_surge",
+      "scenario": "weekday",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "PPO",
+      "mode": "late_stop_surge",
+      "scenario": "weekend",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "PPO",
+      "mode": "late_stop_surge",
+      "scenario": "holiday",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "PPO",
+      "mode": "late_stop_surge",
+      "scenario": "surge",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "PPO",
+      "mode": "late_stop_surge",
+      "scenario": "drop",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "A2C",
+      "mode": "pure",
+      "scenario": "weekday",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "A2C",
+      "mode": "pure",
+      "scenario": "weekend",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "A2C",
+      "mode": "pure",
+      "scenario": "holiday",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "A2C",
+      "mode": "pure",
+      "scenario": "surge",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "A2C",
+      "mode": "pure",
+      "scenario": "drop",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "A2C",
+      "mode": "late_stop",
+      "scenario": "weekday",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "A2C",
+      "mode": "late_stop",
+      "scenario": "weekend",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "A2C",
+      "mode": "late_stop",
+      "scenario": "holiday",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "A2C",
+      "mode": "late_stop",
+      "scenario": "surge",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "A2C",
+      "mode": "late_stop",
+      "scenario": "drop",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "A2C",
+      "mode": "late_stop_surge",
+      "scenario": "weekday",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "A2C",
+      "mode": "late_stop_surge",
+      "scenario": "weekend",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "A2C",
+      "mode": "late_stop_surge",
+      "scenario": "holiday",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "A2C",
+      "mode": "late_stop_surge",
+      "scenario": "surge",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "A2C",
+      "mode": "late_stop_surge",
+      "scenario": "drop",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "Ensemble",
+      "mode": "pure",
+      "scenario": "weekday",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "Ensemble",
+      "mode": "pure",
+      "scenario": "weekend",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "Ensemble",
+      "mode": "pure",
+      "scenario": "holiday",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "Ensemble",
+      "mode": "pure",
+      "scenario": "surge",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "Ensemble",
+      "mode": "pure",
+      "scenario": "drop",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "Ensemble",
+      "mode": "late_stop",
+      "scenario": "weekday",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "Ensemble",
+      "mode": "late_stop",
+      "scenario": "weekend",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "Ensemble",
+      "mode": "late_stop",
+      "scenario": "holiday",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "Ensemble",
+      "mode": "late_stop",
+      "scenario": "surge",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "Ensemble",
+      "mode": "late_stop",
+      "scenario": "drop",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "Ensemble",
+      "mode": "late_stop_surge",
+      "scenario": "weekday",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "Ensemble",
+      "mode": "late_stop_surge",
+      "scenario": "weekend",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "Ensemble",
+      "mode": "late_stop_surge",
+      "scenario": "holiday",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "Ensemble",
+      "mode": "late_stop_surge",
+      "scenario": "surge",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "Ensemble",
+      "mode": "late_stop_surge",
+      "scenario": "drop",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "Cutoff",
+      "mode": "pure",
+      "scenario": "weekday",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "Cutoff",
+      "mode": "pure",
+      "scenario": "weekend",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "Cutoff",
+      "mode": "pure",
+      "scenario": "holiday",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "Cutoff",
+      "mode": "pure",
+      "scenario": "surge",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    },
+    {
+      "partition": "heldout",
+      "algorithm": "Cutoff",
+      "mode": "pure",
+      "scenario": "drop",
+      "seed": 9000,
+      "decisions": 49,
+      "result": "match"
+    }
+  ]
+}
