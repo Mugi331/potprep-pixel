@@ -1,6 +1,6 @@
 import {RestaurantScene} from './scene.js?v=153';
 import {activityChart} from './charts.js?v=153';
-import * as analytics from './analytics.js?v=153';
+import * as analytics from './analytics.js?v=154';
 const $=id=>document.getElementById(id);
 const SCENARIOS={weekday:'Weekday',weekend:'Weekend',holiday:'Holiday',surge:'Surprise Rush',drop:'Surprise Slowdown'};
 const CONTROLLER_LABEL={
@@ -16,7 +16,7 @@ const DETAIL={
  PPO:{icon:'🌿',title:'PPO · Proximal Policy Optimization',text:'A policy-gradient actor learns probabilities for preparation actions. PPO limits how abruptly the policy changes during training, using a clipped objective and a value estimate.',bullets:['Policy-based method: learns action probabilities, not a Q-table.','Collects rollout experience, then updates the policy with clipped objectives.','Our selected model serves customers reliably but creates excess food waste in pure RL.','No PPO KL-divergence or policy-loss curves are displayed unless those values were actually logged.']},
  A2C:{icon:'⚖️',title:'A2C · Advantage Actor-Critic',text:'Combines an actor choosing preparation actions with a critic estimating how valuable the restaurant state is. The advantage signal helps the actor learn whether a decision did better than expected.',bullets:['Actor represents the policy; critic estimates V(s).','Learns from shorter on-policy rollouts, using advantage estimates.','Our selected model prepares fewer sets but under-serves demand surges.','The training chart shows actual episode metrics, not fabricated per-update gradient traces.']},
 };
-const state={config:null,day:null,performance:null,partitions:null,research:null,trialToken:0,algorithm:'Ensemble',scenario:'weekday',mode:'late_stop',source:'archive',seed:3000,
+const state={config:null,day:null,performance:null,partitions:null,research:null,trialToken:0,algorithm:'Ensemble',scenario:'weekday',mode:'late_stop',source:'archive',seed:3000,demoSeeds:[],
   minute:-30,speed:10,playing:false,lastAnimationTime:0,selectedId:null,filter:'preferred',comparisonScenario:'all',currentTab:'dashboard',
   requestToken:0,lastUiMinute:null,lastActivityBucket:null};
 const scene=new RestaurantScene($('restaurantCanvas'),person=>selectPerson(person));
@@ -32,13 +32,35 @@ async function getJSON(url,opts={}){
  return body;
 }
 function archiveController(){return state.algorithm==='Cutoff'?'Cutoff_20_15':`${state.algorithm}_${state.mode}`;}
+function renderSeedOptions(){
+ const select=$('seedSelect'),cfg=state.config;
+ const recorded=cfg.recorded_seed,archive=state.source==='archive';
+ select.disabled=archive;
+ if(archive){
+  select.replaceChildren(new Option(`Recorded day · seed ${recorded}`,String(recorded),true,true));
+  $('seedDescription').textContent=`Only seed ${recorded} was saved as a recorded replay for each controller and scenario.`;
+  return;
+ }
+ const development=Array.from({length:20},(_,i)=>3000+i);
+ select.replaceChildren(...development.map(seed=>new Option(`Development day · seed ${seed}`,String(seed))),
+  ...state.demoSeeds.map(seed=>new Option(`Fresh demo day · seed ${seed}`,String(seed))),
+  new Option('🎲 New random simulated day','random'));
+ select.value=String(state.seed);
+ $('seedDescription').textContent='Development seeds reproduce known demand schedules. Random seeds generate new demo schedules outside the research partitions.';
+}
+function generateDemoSeed(){
+ const {fresh_seed_min:min,fresh_seed_max:max}=state.config;
+ let seed;
+ do{seed=min+Math.floor(Math.random()*(max-min+1));}while(state.demoSeeds.includes(seed));
+ state.demoSeeds.push(seed);return seed;
+}
 function applyAdvancedFields(){
  const baseline=state.algorithm==='Cutoff';$('operationSelect').disabled=baseline;$('rawActionLabel').textContent=baseline?'Rule requested':'AI requested';
  const fresh=$('sourceSelect');fresh.querySelector('option[value="fresh"]').disabled=!state.config?.fresh_inference_enabled;
  if(!state.config?.fresh_inference_enabled && state.source==='fresh'){state.source='archive';fresh.value='archive';}
  $('operationDescription').textContent=baseline?'Requests 8 sets before 8:15 PM, then stops.':state.mode==='pure'?'AI chooses preparation quantities without supervisory rules. Kitchen limits still apply.':state.mode==='late_stop'?'Stops new preparation after 9:00 PM when no guests are waiting.':'Includes Late-stop; from 10 AM to 8:15 PM (exclusive), requests up to 8 sets when 3 guests are waiting, or at least 5 arrived in the preceding 15 minutes and ready + assembling sets are below 8. Kitchen limits still apply.';
- $('seedSelect').disabled=state.source==='archive';
- $('demoAvailability').textContent=baseline?'Fixed cutoff is a conventional baseline, not a neural-network policy.':state.config?.fresh_inference_enabled?(state.source==='fresh'?'See how your selected AI handles a new restaurant day. Choose a random day for a different arrival pattern; the AI uses what it has already learned.':'Replay a recorded development day using the final frozen controllers.'):'Recorded playback is enabled. Fresh inference requires the NumPy/Gymnasium runtime and REPLAY_ONLY=0.';
+ renderSeedOptions();
+ $('demoAvailability').textContent=baseline?'Fixed cutoff is a conventional baseline, not a neural-network policy.':state.config?.fresh_inference_enabled?(state.source==='fresh'?'Run the selected controller on a reproducible development schedule or generate a random demo schedule. Changing the controller keeps the same seed for a fair comparison.':'Replay a saved development day (seed 3000). No new simulation or learning is performed.'):'Recorded playback is enabled. Fresh inference requires the NumPy/Gymnasium runtime and REPLAY_ONLY=0.';
 }
 async function loadDay(){
  const token=++state.requestToken;pause();
@@ -126,12 +148,16 @@ async function renderTraining(reset=false){
  if(!state.research)return;
  const a=$('trainingModel').value,ensemble=a==='Ensemble',token=++state.trialToken;
  $('individualLab').hidden=ensemble;$('ensembleLab').hidden=!ensemble;
- const info=ensemble?{icon:'🔗',title:'PPO + A2C · Equal-weight ensemble',text:'Combines deterministic recommendations from two dedicated frozen networks using an equal-weight mean and half-up rounding.',bullets:['PPO Clip and A2C Lower LR are separate from the standalone frozen models.','No new joint neural network was trained; aggregation combines learned decisions.','The late-stop and surge-support rules are external supervision, not learned behaviour.']}:DETAIL[a];
+ const info=ensemble?{icon:'🔗',title:'PPO + A2C · Equal-weight ensemble',text:'Combines deterministic recommendations from two dedicated frozen networks using an equal-weight mean and half-up rounding.',bullets:['PPO Clip and A2C Lower Learning Rate are separate from the standalone frozen models.','No new joint neural network was trained; aggregation combines learned decisions.','The late-stop and surge-support rules are external supervision, not learned behaviour.']}:DETAIL[a];
  $('trainingMechanismIcon').textContent=info.icon;$('trainingMechanismTitle').textContent=info.title;$('trainingMechanismText').textContent=info.text;$('mechanismBullets').innerHTML='<ul>'+info.bullets.map(x=>`<li>${escapeHtml(x)}</li>`).join('')+'</ul>';
  analytics.renderGeneral(state.partitions,state.config);
  if(ensemble){analytics.renderEnsemble(state.research);return;}
  const lab=state.research.lab[a],select=$('trialSelect');
- if(reset||select.dataset.algorithm!==a){select.replaceChildren(...Object.keys(lab.trials).map(t=>new Option(t.replaceAll('_',' ').replace(/\blr\b/g, 'learning rate').replace(/\blr\b/g, 'learning rate')+(t===lab.selected?' · frozen':''),t)));select.value=lab.selected;select.dataset.algorithm=a;}
+ if(reset||select.dataset.algorithm!==a){
+  const trialIds=lab.comparison.filter(r=>r.split==='development'&&Object.hasOwn(lab.trials,r.trial)).map(r=>r.trial);
+  select.replaceChildren(...trialIds.map(t=>new Option(analytics.trialLabel(t,lab.selected),t)));
+  select.value=lab.selected;select.dataset.algorithm=a;
+ }
  const t=select.value;analytics.renderTuning(state.research);
  $('checkpointNote').textContent='Loading recorded training run…';
  for(const id of ['rewardChart','trainingWasteChart','trainingServiceChart','abandonmentChart','trainingRejectionChart','trainingExtraChart','validationChart','trialConfig'])$(id).textContent='Loading…';
@@ -148,15 +174,9 @@ async function initialise(){
  $('operationSelect').addEventListener('change',e=>{state.mode=e.target.value;applyAdvancedFields();loadDay();});
  $('sourceSelect').addEventListener('change',e=>{state.source=e.target.value;applyAdvancedFields();loadDay();});
  $('seedSelect').addEventListener('change',e=>{
-  if (e.target.value === 'random') {
-    const generated = 20000 + Math.floor(Math.random() * 900000000);
-    const option = new Option(`New simulated day · ${generated}`, String(generated), true, true);
-    e.target.insertBefore(option, e.target.firstChild);
-    state.seed = generated;
-  } else {
-    state.seed = Number(e.target.value);
-  }
-  if (state.source === 'fresh') loadDay();
+  if(state.source!=='fresh')return;
+  state.seed=e.target.value==='random'?generateDemoSeed():Number(e.target.value);
+  renderSeedOptions();loadDay();
  });
  $('playBtn').addEventListener('click',()=>state.playing?pause():play());
  $('resetBtn').addEventListener('click',()=>{pause();state.minute=-30;state.lastUiMinute=null;updateScene();});
@@ -167,9 +187,7 @@ async function initialise(){
  $('trainingModel').addEventListener('change',()=>renderTraining(true));$('trialSelect').addEventListener('change',()=>renderTraining(false));
  $('tuningSplit').addEventListener('change',()=>analytics.renderTuning(state.research));$('ensembleMode').addEventListener('change',()=>analytics.renderEnsemble(state.research));$('generalMode').addEventListener('change',()=>analytics.renderGeneral(state.partitions,state.config));
  $('dayPlay').addEventListener('click',()=>state.playing?pause():play());$('dayReset').addEventListener('click',()=>{pause();state.minute=-30;state.lastUiMinute=null;updateScene();});$('daySeek').addEventListener('input',e=>{const minute=Number(e.target.value);pause();state.minute=minute;state.lastUiMinute=null;updateScene();});
- for(let s=3000;s<=3019;s++){const opt=document.createElement('option');opt.value=s;opt.textContent=`Day seed ${s}`;if(s===3000){$('seedSelect').innerHTML='';} $('seedSelect').append(opt);}
- $('seedSelect').add(new Option('🎲 New random simulated day', 'random'));
- $('seedSelect').value='3000';applyAdvancedFields();await loadDay();
+ state.seed=state.config.default_seed;applyAdvancedFields();await loadDay();
  toast('Welcome to PotPrep! 🍲 Select a customer in the restaurant to meet them.');
 }
 initialise();
