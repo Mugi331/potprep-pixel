@@ -1286,3 +1286,9 @@ h1 span {
 @media(max-width:600px){.analytics-bar-row{grid-template-columns:minmax(90px,1fr) minmax(50px,1fr) 65px;gap:5px}.analytics-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.day-controls input{flex-basis:100%}.main-nav{width:100%;justify-content:center}}
 
 @media(min-width:901px){.topbar{height:auto;min-height:90px;flex-wrap:wrap;padding-block:8px}.brand-icon{width:clamp(170px,19vw,260px);height:85px}.nav-button{padding:10px 12px}.main-nav{flex:1 1 auto}.topbar-right{flex-wrap:wrap}}
+
+/* Consistent spacing between Model Lab cards */
+#training-tab > .content-card,
+#individualLab > .content-card {
+  margin-bottom: 15px;
+}
