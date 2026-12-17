@@ -131,7 +131,7 @@ async function renderTraining(reset=false){
  analytics.renderGeneral(state.partitions,state.config);
  if(ensemble){analytics.renderEnsemble(state.research);return;}
  const lab=state.research.lab[a],select=$('trialSelect');
- if(reset||select.dataset.algorithm!==a){select.replaceChildren(...Object.keys(lab.trials).map(t=>new Option(t.replaceAll('_',' ')+(t===lab.selected?' · frozen':''),t)));select.value=lab.selected;select.dataset.algorithm=a;}
+ if(reset||select.dataset.algorithm!==a){select.replaceChildren(...Object.keys(lab.trials).map(t=>new Option(t.replaceAll('_',' ').replace(/\blr\b/g, 'learning rate').replace(/\blr\b/g, 'learning rate')+(t===lab.selected?' · frozen':''),t)));select.value=lab.selected;select.dataset.algorithm=a;}
  const t=select.value;analytics.renderTuning(state.research);
  $('checkpointNote').textContent='Loading recorded training run…';
  for(const id of ['rewardChart','trainingWasteChart','trainingServiceChart','abandonmentChart','trainingRejectionChart','trainingExtraChart','validationChart','trialConfig'])$(id).textContent='Loading…';
