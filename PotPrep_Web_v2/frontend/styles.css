@@ -1287,8 +1287,9 @@ h1 span {
 
 @media(min-width:901px){.topbar{height:auto;min-height:90px;flex-wrap:wrap;padding-block:8px}.brand-icon{width:clamp(170px,19vw,260px);height:85px}.nav-button{padding:10px 12px}.main-nav{flex:1 1 auto}.topbar-right{flex-wrap:wrap}}
 
-/* Consistent spacing between Model Lab cards */
+/* Consistent spacing on Model Lab and Performance pages */
 #training-tab > .content-card,
-#individualLab > .content-card {
+#individualLab > .content-card,
+#performance-tab > .content-card {
   margin-bottom: 15px;
 }
